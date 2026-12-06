@@ -29,9 +29,22 @@
   #info-close{position:absolute;top:6px;right:8px;font-size:20px;line-height:1;border:0;background:none;color:var(--ink2);cursor:pointer}
   #info .pp h3{padding-right:20px}
   .basin-label{font:600 11.5px system-ui,-apple-system,"Segoe UI",sans-serif;color:#ffd23f;text-shadow:0 0 3px #000,0 0 3px #000,0 0 1px #000;pointer-events:none;white-space:nowrap;letter-spacing:.02em;text-align:center;line-height:1.25}
+  .basnames{font-size:11px;line-height:1.35;max-height:5.6em;overflow-y:auto;margin-top:2px;padding-right:4px}
+  .basnames:empty{display:none}
+  .basin-label .bl-p{font-weight:500}
   .basin-label .bl-k{font-weight:500;font-size:10px;opacity:.9}
   .click-dot{width:12px;height:12px;border-radius:50%;background:#ffd23f;border:2px solid #000;box-shadow:0 0 0 2px #fff}
   #stats-panel{flex:0 0 auto;margin-top:10px;background:var(--bg);color:var(--ink);border-radius:10px;box-shadow:0 2px 14px rgba(0,0,0,.25);padding:14px 16px;pointer-events:auto}
+  #gloss-panel{flex:0 0 auto;margin-top:10px;background:var(--bg);color:var(--ink);border-radius:10px;box-shadow:0 2px 14px rgba(0,0,0,.25);padding:10px 16px;pointer-events:auto}
+  #gloss-btn{width:100%;font:600 11.5px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:7px;padding:6px 4px;cursor:pointer}
+  #gloss-btn svg{width:14px;height:14px} #gloss-btn:hover{border-color:var(--ink2)}
+  sup.gref{font-size:.68em;font-weight:600;line-height:0;margin-left:1px;opacity:.75;cursor:pointer}
+  sup.gref:hover{opacity:1;text-decoration:underline}
+  .gloss h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .gloss .gi{display:grid;grid-template-columns:30px 1fr;gap:2px 6px;padding:5px 6px;border-radius:6px;scroll-margin-top:10px}
+  .gloss .gi .gn{color:var(--muted);font-weight:600;text-align:right}
+  .gloss .gi.flash{background:rgba(255,210,63,.25);transition:background .6s}
+  .gloss .gd{color:var(--ink2)}
   #stats-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
   #stats-btns button{flex:1;min-width:0;font:600 11.5px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:7px;padding:6px 4px;cursor:pointer}
   #stats-btns button svg{width:14px;height:14px}
@@ -60,25 +73,25 @@
   #panel-inner::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
   #panel-inner::-webkit-scrollbar-track,#panel-inner::-webkit-scrollbar-corner{background:transparent}
   #theme-btn{font:600 11px system-ui,sans-serif;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:6px;padding:4px 8px;cursor:pointer;white-space:nowrap}
-  body.dark{color-scheme:dark;--bg:#2a1013;--ink:#f6f1f1;--ink2:#d6c9ca;--muted:#a8959a;--line:#4d2629;--chip:#3a1a1e}
-  body.dark select,body.dark input[type=search]{background:#3a1a1e;color:var(--ink);border-color:var(--line)}
-  body.dark #measure-btn,body.dark #measure-box button,body.dark .seg button{background:#3a1a1e;color:var(--ink);border-color:var(--line)}
-  body.dark #measure-btn.on,body.dark .seg button.on{background:#f1f3f5;color:#2a1013}
+  body.dark{color-scheme:dark;--bg:#0f1e36;--ink:#f1f5fb;--ink2:#c8d3e4;--muted:#8fa1bd;--line:#2c4470;--chip:#1a2e4f}
+  body.dark select,body.dark input[type=search]{background:#1a2e4f;color:var(--ink);border-color:var(--line)}
+  body.dark #measure-btn,body.dark #measure-box button,body.dark .seg button{background:#1a2e4f;color:var(--ink);border-color:var(--line)}
+  body.dark #measure-btn.on,body.dark .seg button.on{background:#f1f3f5;color:#0f1e36}
   body.dark .switch span{background:#3a434b}
   body.dark .switch input:checked+span{background:#f1f3f5}
-  body.dark .switch input:checked+span:after{background:#2a1013}
-  body.dark .maplibregl-popup-content{background:#2a1013;color:#f1f3f5;box-shadow:0 2px 14px rgba(0,0,0,.5)}
+  body.dark .switch input:checked+span:after{background:#0f1e36}
+  body.dark .maplibregl-popup-content{background:#0f1e36;color:#f1f3f5;box-shadow:0 2px 14px rgba(0,0,0,.5)}
   body.dark .maplibregl-popup-close-button{color:#c3cad1}
-  body.dark .maplibregl-popup-anchor-bottom .maplibregl-popup-tip,body.dark .maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,body.dark .maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip{border-top-color:#2a1013}
-  body.dark .maplibregl-popup-anchor-top .maplibregl-popup-tip,body.dark .maplibregl-popup-anchor-top-left .maplibregl-popup-tip,body.dark .maplibregl-popup-anchor-top-right .maplibregl-popup-tip{border-bottom-color:#2a1013}
-  body.dark .maplibregl-popup-anchor-left .maplibregl-popup-tip{border-right-color:#2a1013}
-  body.dark .maplibregl-popup-anchor-right .maplibregl-popup-tip{border-left-color:#2a1013}
+  body.dark .maplibregl-popup-anchor-bottom .maplibregl-popup-tip,body.dark .maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,body.dark .maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip{border-top-color:#0f1e36}
+  body.dark .maplibregl-popup-anchor-top .maplibregl-popup-tip,body.dark .maplibregl-popup-anchor-top-left .maplibregl-popup-tip,body.dark .maplibregl-popup-anchor-top-right .maplibregl-popup-tip{border-bottom-color:#0f1e36}
+  body.dark .maplibregl-popup-anchor-left .maplibregl-popup-tip{border-right-color:#0f1e36}
+  body.dark .maplibregl-popup-anchor-right .maplibregl-popup-tip{border-left-color:#0f1e36}
     body.dark .wscale i{background:#aab4bd}
-  body.dark .maplibregl-ctrl-group{background:#2a1013}
-  body.dark .maplibregl-ctrl-group button+button{border-top-color:#4d2629}
+  body.dark .maplibregl-ctrl-group{background:#0f1e36}
+  body.dark .maplibregl-ctrl-group button+button{border-top-color:#2c4470}
   body.dark .maplibregl-ctrl-icon{filter:invert(1)}
-  body.dark .maplibregl-ctrl-scale{background:rgba(42,16,19,.75);color:#f1f3f5;border-color:#f1f3f5}
-  body.dark .maplibregl-ctrl-attrib{background:rgba(42,16,19,.8);color:#c3cad1}
+  body.dark .maplibregl-ctrl-scale{background:rgba(15,30,54,.75);color:#f1f3f5;border-color:#f1f3f5}
+  body.dark .maplibregl-ctrl-attrib{background:rgba(15,30,54,.8);color:#c3cad1}
   body.dark .maplibregl-ctrl-attrib a{color:#c3cad1}
   #panel h1{font-size:16px;margin:0 0 2px}
   .sub{color:var(--ink2);margin:0 0 10px}
@@ -92,12 +105,12 @@
   .mtab{border-collapse:collapse;margin:10px 0 0;font-size:12px} .mtab th{font-weight:400;color:var(--muted);text-align:right;padding:3px 10px} .mtab th:first-child{text-align:left}
   .mtab th i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px} .mtab td{padding:3px 10px;text-align:right;border-top:1px solid var(--line)} .mtab td:first-child{text-align:left;color:var(--ink2)}
   .howto{margin:10px 0 0;font-size:11.5px;line-height:1.5;color:var(--ink2);max-width:520px} .howto b{color:var(--ink)}
-  #lock{position:fixed;inset:0;z-index:10000;background:rgba(18,8,10,.88);backdrop-filter:blur(3px);align-items:center;justify-content:center;font-family:system-ui,sans-serif}
-  #lock-form{background:#2a1013;color:#f3ece6;border-radius:12px;padding:26px 28px;width:min(360px,90vw);box-shadow:0 8px 40px rgba(0,0,0,.5)}
-  #lock-form h2{margin:0 0 6px;font-size:19px;text-transform:none;letter-spacing:0;color:#f3ece6;font-weight:700} #lock-form p{margin:0 0 16px;font-size:12.5px;color:#c9b8b3;line-height:1.45}
-  #lock-form input[type=password]{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:8px;border:1px solid #4d2629;background:#3a1a1e;color:#f3ece6;font-size:14px}
-  .lock-rem{display:flex;align-items:center;gap:6px;margin:10px 0 14px;font-size:12px;color:#c9b8b3}
-  #lock-form button{width:100%;padding:9px;border-radius:8px;border:0;background:#f3ece6;color:#2a1013;font-weight:600;font-size:14px;cursor:pointer}
+  #lock{position:fixed;inset:0;z-index:10000;background:rgba(6,12,24,.88);backdrop-filter:blur(3px);align-items:center;justify-content:center;font-family:system-ui,sans-serif}
+  #lock-form{background:#0f1e36;color:#eef3fa;border-radius:12px;padding:26px 28px;width:min(360px,90vw);box-shadow:0 8px 40px rgba(0,0,0,.5)}
+  #lock-form h2{margin:0 0 6px;font-size:19px;text-transform:none;letter-spacing:0;color:#eef3fa;font-weight:700} #lock-form p{margin:0 0 16px;font-size:12.5px;color:#b3c1d6;line-height:1.45}
+  #lock-form input[type=password]{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:8px;border:1px solid #2c4470;background:#1a2e4f;color:#eef3fa;font-size:14px}
+  .lock-rem{display:flex;align-items:center;gap:6px;margin:10px 0 14px;font-size:12px;color:#b3c1d6}
+  #lock-form button{width:100%;padding:9px;border-radius:8px;border:0;background:#eef3fa;color:#0f1e36;font-weight:600;font-size:14px;cursor:pointer}
   #lock-form button:disabled{opacity:.6;cursor:wait} #lock-err{color:#ff8a80;font-size:12px;margin-top:10px;min-height:14px}
   .vm-seg{display:inline-flex;gap:0;margin:2px 0 8px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
   .vm-btn{font:600 12px system-ui,sans-serif;padding:5px 12px;border:0;background:var(--chip);color:var(--ink2);cursor:pointer} .vm-btn+.vm-btn{border-left:1px solid var(--line)}
@@ -109,9 +122,10 @@
   .sw{width:34px;height:0;border-top:4px solid;border-radius:2px}
   .sw.dash{border-top-style:dashed}
   .count{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
-  .wscale{display:flex;align-items:flex-end;gap:14px;margin:4px 0 2px}
-  .wscale div{text-align:center;color:var(--ink2);font-size:11px}
-  .wscale i{display:block;width:34px;background:#5b6670;border-radius:2px;margin:0 auto 3px}
+  .wscale{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;gap:8px;margin:4px 0 2px}
+  .wscale div{text-align:center;color:var(--ink2);font-size:11px;line-height:1.25}
+  .wscale i{display:block;width:100%;background:#5b6670;border-radius:3px;margin:0 auto 4px}
+  .wscale .wl{display:block;color:var(--ink);font-weight:600} .wscale .wr{display:block;font-size:10.5px}
   label.ctl{display:flex;align-items:center;gap:8px;margin:4px 0}
   select,input[type=search]{font:inherit;padding:5px 7px;border:1px solid var(--line);border-radius:6px;width:100%}
   input[type=range]{width:100%}
@@ -133,6 +147,16 @@
   .pp td:last-child{font-variant-numeric:tabular-nums}
   .pill{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;color:#fff}
   .pp hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+  .segstrip{display:flex;align-items:flex-end;gap:2px;height:26px;margin:4px 0 2px}
+  .segstrip b{flex:1 1 0;min-width:4px;border-radius:2px;cursor:pointer;opacity:.85;outline-offset:1px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;font:600 9px/1 system-ui,sans-serif;color:#fff;text-shadow:0 0 2px rgba(0,0,0,.6);padding-bottom:2px}
+  .segstrip b.cur{opacity:1;outline:2px solid #ff2d2d}
+  .segstrip b:hover{opacity:1}
+  .segaxis{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted)}
+  .segnote{font-size:11px;color:var(--muted);margin-top:3px}
+  .spark svg{display:block;margin-top:4px} .spark svg text{font-size:9.5px;fill:var(--muted)} .spark-sub{font-size:11px;color:var(--ink2)}
+  .spark rect{opacity:.9}
+  .gnote{font-size:11px;font-style:italic;color:var(--muted);margin-top:6px}
+  .coord{font-size:11.5px;color:var(--ink2);margin-top:6px} .coord a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--muted);cursor:pointer}
   #toggle{display:none}
   .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   #measure-btn{font:600 12px system-ui,sans-serif;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 10px;cursor:pointer;color:var(--ink)}
@@ -176,7 +200,7 @@
   <h2>Lining (colour)</h2>
   <div id="lining-legend"></div>
 
-  <h2>Predicted width (thickness)</h2>
+  <h2>Width class (line thickness)</h2>
   <div class="wscale" id="wscale"></div>
 
 
@@ -208,6 +232,9 @@
     <button type="button" data-s="count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Count</button>
     <button type="button" data-s="validation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Validation</button>
   </div>
+</div>
+<div id="gloss-panel">
+  <button id="gloss-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2.5"/><path d="M8 7h8M8 11h6"/></svg>Data dictionary</button>
 </div>
 </div>
 
@@ -312,11 +339,26 @@ map.addControl(new maplibregl.ScaleControl({unit:"metric"}), "bottom-right");
 
 // line width: grows with zoom and with canal width (m); capped so 90 m canals stay legible
 const W = ["min", ["coalesce", ["get","w"], 6], 90];
-function widthExpr(add=0){ return ["interpolate", ["exponential", 1.6], ["zoom"],
-  2, ["+", 0.5 + add, ["/", W, 40]],
-  6, ["+", 1.0 + add, ["/", W, 14]],
-  10, ["+", 1.5 + add, ["/", W, 5]],
-  14, ["+", 2.0 + add, ["/", W, 1.6]]]; }
+// Line thickness by width CLASS (advisor: a continuous scale could not be read off the map).
+// Four classes, same bins as the width-range table: Small < 10 m, Medium 10-20 m, Large 20-40 m, Very large >= 40 m.
+// Thickness = base(zoom) x class multiplier; the legend draws the same px for the current zoom.
+const WCLASS = [{k:"s", lab:"Small", rng:"< 10 m", lo:0, m:1}, {k:"m", lab:"Medium", rng:"10–20 m", lo:10, m:2.2},
+                {k:"l", lab:"Large", rng:"20–40 m", lo:20, m:3.8}, {k:"x", lab:"Very large", rng:"≥ 40 m", lo:40, m:6}];
+const WBASE = [[2,0.55],[6,0.9],[10,1.5],[14,2.8],[18,4]];          // zoom -> px for a Small canal
+const WMULT = ["step", ["coalesce", ["get","w"], 0], WCLASS[0].m, 10, WCLASS[1].m, 20, WCLASS[2].m, 40, WCLASS[3].m];
+function widthExpr(add=0){ return ["interpolate", ["exponential", 1.6], ["zoom"], ...WBASE.flatMap(([z,b]) => [z, ["+", add, ["*", b, WMULT]]])]; }
+function wbaseAt(z){   // same exponential interpolation MapLibre uses (base 1.6)
+  if (z <= WBASE[0][0]) return WBASE[0][1];
+  for (let i = 1; i < WBASE.length; i++){ const [z0,b0] = WBASE[i-1], [z1,b1] = WBASE[i];
+    if (z <= z1){ const t = (Math.pow(1.6, z-z0) - 1) / (Math.pow(1.6, z1-z0) - 1); return b0 + (b1-b0)*t; } }
+  return WBASE[WBASE.length-1][1];
+}
+function wclassOf(w){ let c = null; if (w) for (const k of WCLASS) if (w >= k.lo) c = k; return c; }
+function drawWidthLegend(){
+  const el = document.getElementById("wscale"); if (!el || !map) return;
+  const b = wbaseAt(map.getZoom());
+  el.innerHTML = WCLASS.map(c => `<div><i style="height:${Math.max(1, b*c.m).toFixed(1)}px"></i><span class="wl">${c.lab}</span><span class="wr">${c.rng}</span></div>`).join("");
+}
 const colorExpr = ["match", ["get","lin"], "lined", COL.lined, "unlined", COL.unlined, COL.none];
 
 let filters = {lin:new Set(["lined","unlined","none"]), src:new Set(["combined","esri","planet","none"]), minlen:0, provisional:true};
@@ -358,24 +400,33 @@ function baseFilter(){
   const f = ["all",
     ["in", ["coalesce",["get","lin"],"none"], ["literal",[...filters.lin]]],
     ["in", ["coalesce",["get","wsrc"],"none"], ["literal",[...filters.src]]],
-    [">=", ["coalesce",["get","len"],0], filters.minlen]];
+    [">=", ["coalesce",["get","plen"],["get","len"],0], filters.minlen]];
   return f;
 }
 const isProv = ["any", ["!=", ["coalesce",["get","lsrc"],""], "esri"], ["==", ["coalesce",["get","lin"],"none"], "none"]];
 let canalsHidden = false, othersOn = true, planetStyle = false;
 // yellow border around the selected (clicked) canal: a wider yellow line drawn just under the canal itself
 const SEL_NONE = ["==", ["get","id"], "__none__"];
+let currentParent = null;   // parent canal of the clicked segment: the whole canal gets a white outline, the clicked segment a red one
 function addSelLayers(){
   const sl = isPM ? {"source-layer":SOURCE_LAYER} : {};
+  if (!map.getLayer("sel-parent")) map.addLayer({id:"sel-parent", type:"line", source:"canals", ...sl, filter:SEL_NONE,
+    layout:{"line-cap":"round","line-join":"round"}, paint:{"line-color":"#ffffff", "line-width":widthExpr(5.5)}}, "canals-solid");
   if (!map.getLayer("sel-main")) map.addLayer({id:"sel-main", type:"line", source:"canals", ...sl, filter:SEL_NONE,
     layout:{"line-cap":"round","line-join":"round"}, paint:{"line-color":"#ff2d2d", "line-width":widthExpr(3.5)}}, "canals-solid");
   for (const ML of MINOR_LAYERS) if (map.getLayer(ML) && !map.getLayer("sel-"+ML)) map.addLayer({id:"sel-"+ML, type:"line", source:map.getLayer(ML).source, "source-layer":"others", filter:SEL_NONE,
-    layout:{"line-cap":"round","line-join":"round"}, paint:{"line-color":"#ff2d2d", "line-width":["interpolate",["exponential",1.5],["zoom"],3,2.6,8,3.2,12,4.5,15,6.5]}}, ML);
+    layout:{"line-cap":"round","line-join":"round"}, paint:{"line-color":"#ffffff", "line-width":["interpolate",["exponential",1.5],["zoom"],3,2.6,8,3.2,12,4.5,15,6.5]}}, ML);
 }
 function updateSel(){
   const f = currentPopup ? ["==", ["get","id"], String(currentPopup)] : SEL_NONE;
   for (const id of ["sel-main", ...MINOR_LAYERS.map(m => "sel-"+m)]) if (map.getLayer(id)){
     map.setFilter(id, f); map.setLayoutProperty(id, "visibility", canalsHidden ? "none" : "visible");
+  }
+  // split canal: clicked segment red, the whole canal white; unsplit canal: the whole canal white
+  if (map.getLayer("sel-main")) map.setPaintProperty("sel-main", "line-color", currentParent ? "#ff2d2d" : "#ffffff");
+  if (map.getLayer("sel-parent")){
+    map.setFilter("sel-parent", currentParent ? ["==", ["get","parent"], currentParent] : SEL_NONE);
+    map.setLayoutProperty("sel-parent", "visibility", canalsHidden ? "none" : "visible");
   }
 }
 function setCanalVisibility(){
@@ -404,17 +455,17 @@ function updateStats(){
   let n=0, km=0, wsum=0, lined=0, linedKnown=0; const nets=new Set();
   for (const ft of DATA.features){
     const p = ft.properties, lin=p.lin||"none", src=p.wsrc||"none";
-    if (!filters.lin.has(lin) || !filters.src.has(src) || (p.len||0) < filters.minlen) continue;
+    if (!filters.lin.has(lin) || !filters.src.has(src) || (p.plen||p.len||0) < filters.minlen) continue;
     if (!filters.provisional && (p.lsrc!=="esri" || lin==="none")) continue;
     n++; km += p.len||0; if (p.sys!==undefined && p.sys!==null) nets.add(p.sys);
-    if (lin!=="none"){ linedKnown++; if (lin==="lined") lined++; }
+    if (lin!=="none"){ linedKnown += p.len||0; if (lin==="lined") lined += p.len||0; }   // by length (segments of one canal can differ)
   }
   document.getElementById("stats").innerHTML =
     `<div class="stat" title="All IBT networks, including the ones made only of minor canals (fixed total)"><b>${fmt(ALL_IBT.nets)}</b><span>IBT networks</span>
         <b class="sub" title="IBT networks with at least one main canal (after filters)">${fmt(nets.size)}</b><span>with canals atleast >20km</span></div>
      <div class="stat" title="Length of all IBT canals, main + minor (fixed total)"><b>${fmt(ALL_IBT.km)} km</b><span>total canal length</span>
         <b class="sub" title="Length of the main canals shown (after filters)">${fmt(km)} km</b><span>canals >20km</span></div>
-     <div class="stat" title="Share of main canals with a lining estimate that are lined"><b>${linedKnown? Math.round(100*lined/linedKnown):0}%</b><span>lined</span></div>
+     <div class="stat" title="Share of main-canal length (with a lining estimate) that is lined"><b>${linedKnown? Math.round(100*lined/linedKnown):0}%</b><span>lined</span></div>
      <div class="stat" title="All IBT canals, main + minor (fixed total)"><b>${fmt(ALL_IBT.canals)}</b><span>IBT canals</span></div>`;
 }
 
@@ -429,8 +480,7 @@ function buildLegends(){
   document.getElementById("planet-style").onchange = e => { planetStyle = e.target.checked; applyFocus(); };
   document.getElementById("others-chk").onchange = e => { othersOn = e.target.checked; setCanalVisibility(); };
   ll.querySelectorAll("input[data-lin]").forEach(i => i.onchange = () => { i.checked ? filters.lin.add(i.dataset.lin) : filters.lin.delete(i.dataset.lin); applyFilters(); });
-  document.getElementById("wscale").innerHTML = [5,15,40,80].map(w =>
-    `<div><i style="height:${Math.max(1.5, 1+w/14)}px"></i>${w} m</div>`).join("");
+  drawWidthLegend(); map.on("zoom", drawWidthLegend);
 }
 
 // ---------------- popup ----------------
@@ -466,24 +516,59 @@ function popupHTML(p){
     <tr><td>Country</td><td>${esc(ccName(p.cc))}</td></tr>
     <tr><td>Source</td><td>${srcLabel(p.id)}</td></tr>
     <tr><td>IBT system length</td><td>${v(p.sys_km," km")}</td></tr>
-    <tr><td>Canal length</td><td>${v(p.len," km")}</td></tr>
+    ${p.seg ? `<tr><td>Canal length</td><td>${v(p.plen," km")}</td></tr>
+    <tr><td><b>Segment</b></td><td><b>${p.seg} of ${p.nseg}</b> &middot; km ${fmt1(p.km0)}&ndash;${fmt1(p.km1)} (${v(p.len," km")})</td></tr>` : `<tr><td>Canal length</td><td>${v(p.len," km")}</td></tr>`}
     <tr><td>L5 basins</td><td>${basRow(p)}</td></tr>
-   </table><hr>
+   </table>${p.seg ? segStrip(p) : ""}<hr>
    <table>
-    <tr><td><span class="dot" style="background:${DOT.pred}"></span><b>Modelled width</b></td><td><b>${v(p.w)}</b></td></tr>
+    <tr><td><span class="dot" style="background:${DOT.pred}"></span><b>Modelled width${p.seg ? " (segment)" : ""}</b></td><td><b>${v(p.w)}</b>${wclassOf(p.w) ? ` <span style="color:var(--muted)">· ${wclassOf(p.w).lab}</span>` : ""}</td></tr>
     ${rangeRow(p)}
     <tr><td><span class="dot" style="background:${DOT.esri}"></span>Width ESRI</td><td>${v(p.oe)}</td></tr>
     <tr><td><span class="dot" style="background:${DOT.planet}"></span>Width Planet</td><td>${v(p.op)}</td></tr>
     <tr><td>Valid observations</td><td>Esri ${p.nv_e ?? 0} &middot; Planet ${p.nv_p ?? 0}</td></tr>
    </table><hr>
    <table>
-    <tr><td><b>Lining</b></td><td>${pill} ${p.pl!==undefined ? "p = "+p.pl.toFixed(2) : ""}</td></tr>
+    <tr><td><b>Lining${p.seg ? " (segment)" : ""}</b></td><td>${pill} ${p.pl!==undefined ? `<span title="Probability that the canal is lined (lined if p &ge; 0.5)">p(lined) = ${p.pl.toFixed(2)}</span>` : ""}</td></tr>
     <tr><td>Lining source</td><td>${p.lsrc||"none"}</td></tr>
    </table></div>`;
 }
 
-function fmt1(x){ return x.toLocaleString(undefined,{maximumFractionDigits:1}); }
-const DOT = {pred:"var(--ink)", esri:"#F2C84B", planet:"#C08BF2"};
+function fmt1(x){ return (x===undefined||x===null) ? "&ndash;" : x.toLocaleString(undefined,{maximumFractionDigits:1}); }
+// long canals (> 75 km) are split into <= 50 km segments, each with its own width and lining
+function segsOf(parent){ return DATA ? DATA.features.filter(f => f.properties.parent === parent).sort((a,b) => a.properties.seg - b.properties.seg) : []; }
+function segStrip(p){
+  const fs = segsOf(p.parent); if (!fs.length) return "";
+  const wmax = Math.max(...fs.map(f => f.properties.w || 0), 1);
+  const bars = fs.map(f => { const q = f.properties, h = q.w ? 12 + 14 * q.w / wmax : 12;   // at least 12 px so the width label fits
+    return `<b class="${q.id===p.id?"cur":""}" data-seg="${q.id}" style="height:${h.toFixed(0)}px;background:${COL[q.lin||"none"]}"
+      title="Segment ${q.seg}: km ${fmt1(q.km0)}-${fmt1(q.km1)} &middot; width ${q.w ? fmt1(q.w)+" m" : "none"} &middot; ${q.lin||"no lining estimate"}${q.pl!==undefined ? " (p "+q.pl.toFixed(2)+")" : ""}">${q.w ? Math.round(q.w) : "–"}</b>`; }).join("");
+  const ws = fs.map(f => f.properties.w).filter(x => x), lined = fs.filter(f => f.properties.lin==="lined").reduce((a,f)=>a+(f.properties.len||0),0),
+        known = fs.filter(f => f.properties.lin==="lined"||f.properties.lin==="unlined").reduce((a,f)=>a+(f.properties.len||0),0);
+  return `<div style="margin-top:6px"><span style="color:var(--muted)">Along the canal</span> <span style="color:var(--muted);font-size:11px">(bar height and number = width in m, colour = lining)</span>
+    <div class="segstrip">${bars}</div><div class="segaxis"><span>km 0</span><span>km ${fmt1(p.plen)}</span></div>
+    <div class="segnote">Width ${ws.length ? fmt1(Math.min(...ws))+"&ndash;"+fmt1(Math.max(...ws))+" m" : "&ndash;"} along the canal &middot; ${known ? Math.round(100*lined/known) : 0}% of its length lined${p.parent_w ? ` &middot; single whole-canal estimate was ${fmt1(p.parent_w)} m` : ""}</div></div>`;
+}
+// point half-way along a (Multi)LineString, so the map centres on the canal itself even where it curves
+function lineMidpoint(g){
+  const lines = g.type === "LineString" ? [g.coordinates] : g.coordinates;
+  const segs = []; let tot = 0;
+  for (const cs of lines) for (let i = 1; i < cs.length; i++){
+    const [x0,y0] = cs[i-1], [x1,y1] = cs[i], k = Math.cos((y0 + y1) / 2 * Math.PI / 180);
+    const d = Math.hypot((x1 - x0) * k, y1 - y0); segs.push([x0,y0,x1,y1,d]); tot += d;
+  }
+  let acc = 0;
+  for (const [x0,y0,x1,y1,d] of segs){ if (acc + d >= tot / 2){ const t = d ? (tot / 2 - acc) / d : 0; return [x0 + t * (x1 - x0), y0 + t * (y1 - y0)]; } acc += d; }
+  return lines[0][0];
+}
+function openSegment(id){
+  const f = DATA && DATA.features.find(f => f.properties.id === id); if (!f) return;
+  const mid = lineMidpoint(f.geometry);
+  openCanalPopup(mid, popupHTML(f.properties), f.properties);
+  // pan to the clicked segment, keeping the current zoom (offset so the segment is centred in the area not covered by the panels)
+  const c = lineMidpoint(f.geometry), pd = MAPPAD();   // a point ON the segment (half-way along it), not the bbox centre
+  map.easeTo({center:c, zoom:map.getZoom(), offset:[(pd.left - pd.right) / 2, (pd.top - pd.bottom) / 2], duration:900});
+}
+const DOT = {pred:"var(--ink)", esri:"#38BDF8", planet:"#C08BF2"};
 function rangeRow(p){
   const w=p.w, p10=p.w_p10, p90=p.w_p90;
   if (p10===undefined || w===undefined) return "";
@@ -491,8 +576,8 @@ function rangeRow(p){
   const lo=Math.min(...vals)*0.9, hi=Math.max(...vals)*1.1, fr=x=>Math.min(1,Math.max(0,(x-lo)/(hi-lo))), pos=x=>`calc(6px + (100% - 12px) * ${fr(x).toFixed(4)})`;
   const dot=(x,c,t)=> (x===undefined||x===null) ? "" : `<b class="bdot" style="left:${pos(x)};background:${c}" title="${t}: ${fmt1(x)} m"></b>`;
   return `<tr><td title="80% chance the true width lies in this range (from cross-validation)">Modelled width range</td><td>${fmt1(p10)}&ndash;${fmt1(p90)} m
-    <div class="rangebar" title="Bar: 80% range of the modelled width. Dots: modelled (white), width ESRI (yellow), width Planet (purple); ESRI and Planet are the median of the measured boxes">
-      <i style="left:${pos(p10)};width:calc((100% - 12px) * ${(fr(p90)-fr(p10)).toFixed(4)});background:#8a6d70"></i>
+    <div class="rangebar" title="Bar: 80% range of the modelled width. Dots: modelled (white), width ESRI (blue), width Planet (purple); ESRI and Planet are the median of the measured boxes">
+      <i style="left:${pos(p10)};width:calc((100% - 12px) * ${(fr(p90)-fr(p10)).toFixed(4)});background:#5f7699"></i>
       ${dot(p.op,DOT.planet,"Width Planet")}${dot(p.oe,DOT.esri,"Width ESRI")}${dot(w,DOT.pred,"Modelled width")}</div></td></tr>`;
 }
 
@@ -553,11 +638,32 @@ function bindInteraction(){
     });
   }
 }
+// small chart for the stats tooltips: width along the canal (one bar per segment; unsplit canals have a single width)
+function widthSpark(p){
+  const S = p.parent ? segsOf(p.parent).map(f => f.properties) : [p];
+  if (S.filter(q => q.w).length < 2) return "";            // only canals with more than one width
+  const L = S.reduce((t,q) => t + (q.len||0), 0) || 1;
+  const wmax = Math.max(1, ...S.map(q => q.w || 0));
+  const W = 230, H = 86, l = 30, r = 8, t = 8, b = 18, iw = W-l-r, ih = H-t-b;
+  const sx = km => l + iw*km/L, sy = w => t + ih*(1 - w/(wmax*1.1));
+  let x = 0; const pts = [];
+  for (const q of S){ const mid = x + (q.len||0)/2; x += q.len||0; if (q.w) pts.push([sx(mid), sy(q.w), q]); }
+  const path = pts.map((p,i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
+  const dots = pts.map(([px,py,q]) => `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.6" fill="${COL[q.lin||"none"]}"/>`).join("");
+  const ws = pts.map(p => p[2].w);
+  return `<div class="spark"><div class="spark-sub">Width along the canal: ${fmt1(Math.min(...ws))}&ndash;${fmt1(Math.max(...ws))} m (${S.length} segments)</div>
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+      <line x1="${l}" x2="${W-r}" y1="${t+ih}" y2="${t+ih}" stroke="var(--line)"/>
+      <text x="${l-4}" y="${sy(wmax)+3}" text-anchor="end">${Math.round(wmax)} m</text><text x="${l-4}" y="${t+ih}" text-anchor="end">0</text>
+      <path d="${path}" fill="none" stroke="var(--ink2)" stroke-width="1.6" stroke-linejoin="round"/>${dots}
+      <text x="${l}" y="${H-4}">km 0</text><text x="${W-r}" y="${H-4}" text-anchor="end">km ${fmt1(L)}</text>
+    </svg></div>`;
+}
 
 // ---------------- controls ----------------
 const BASINS_URL = "data/ibt_hydrobasins_lev05.geojson";
 let basinsOn = false, BASINS = null, basinsLoading = null, hlIds = [];
-const HL = "#ffd23f";
+const HL = "#ffd23f";   // highlighted basins: yellow (the Esri width dot in the popup is blue, so they are not confused)
 async function loadBasins(){
   if (BASINS) return true;
   if (!basinsLoading) basinsLoading = getJSON(BASINS_URL).then(j => (BASINS = j)).catch(() => null);
@@ -571,9 +677,9 @@ async function addBasins(){
   if (!map.getLayer("basins-hl-fill")) map.addLayer({id:"basins-hl-fill", type:"fill", source:"basins", filter:["in",["get","id"],["literal",[]]],
     paint:{"fill-color":HL, "fill-opacity":0.16}}, before);
   if (!map.getLayer("basins-line")) map.addLayer({id:"basins-line", type:"line", source:"basins",
-    paint:{"line-color":"#ffffff", "line-opacity":["interpolate",["linear"],["zoom"],2,0.45,8,0.8], "line-width":["interpolate",["linear"],["zoom"],2,0.6,8,1.6]}}, before);
+    paint:{"line-color":"#ffffff", "line-opacity":["interpolate",["linear"],["zoom"],2,0.45,8,0.8], "line-width":["interpolate",["linear"],["zoom"],2,0.6,8,1.6], "line-dasharray":[3,2.5]}}, before);
   if (!map.getLayer("basins-hl-line")) map.addLayer({id:"basins-hl-line", type:"line", source:"basins", filter:["in",["get","id"],["literal",[]]],
-    paint:{"line-color":HL, "line-width":["interpolate",["linear"],["zoom"],2,1.4,8,2.6]}}, before);
+    paint:{"line-color":HL, "line-width":["interpolate",["linear"],["zoom"],2,1.4,8,2.6], "line-dasharray":[3,2]}}, before);
   map.setLayoutProperty("basins-line","visibility", basinsOn ? "visible" : "none");
   const f = ["in",["get","id"],["literal",hlIds]];
   map.setFilter("basins-hl-fill", f); map.setFilter("basins-hl-line", f);
@@ -587,8 +693,8 @@ function updateBasinLabels(){
   const want = new Set(hlIds);
   for (const f of BASINS.features){
     const q = f.properties; if (!want.has(q.id) || q.lx === undefined) continue;
-    const el = document.createElement("div"); el.className = "basin-label"; el.innerHTML = `<span class="bl-k">HydroBasin L5 ID:</span><br>${q.id}`;
-    el.title = `HydroBASINS level 5 id ${q.id} (${(q.km2||0).toLocaleString()} km²)`;
+    const el = document.createElement("div"); el.className = "basin-label"; el.innerHTML = (q.name ? `<span class="bl-p">Basin:</span> ${esc(q.name)}<br>` : "") + `<i class="bl-k">Basin ID: ${q.id}</i>`;
+    el.title = `HydroBASINS level 5 id ${q.id} (${(q.km2||0).toLocaleString()} km²)` + (q.name ? ` · named after ${q.nsrc==="nearest" ? "the nearest" : "its main"} SWORD river: ${q.river}` : "");
     basinMarkers.push(new maplibregl.Marker({element: el}).setLngLat([q.lx, q.ly]).addTo(map));
   }
 }
@@ -596,23 +702,33 @@ function highlightBasins(bas){
   hlIds = String(bas||"").split(",").filter(x=>x).map(Number);
   if (hlIds.length) addBasins(); else { if (map.getLayer("basins-hl-fill")){ const f=["in",["get","id"],["literal",[]]]; map.setFilter("basins-hl-fill",f); map.setFilter("basins-hl-line",f); } updateBasinLabels(); }
 }
-function basRow(p){ const n = String(p.bas||"").split(",").filter(x=>x).length;
-  const fx = "";
+function basNames(ids){   // names of the highlighted basins (main SWORD river), once the basin file is loaded
+  if (!BASINS) return "";
+  const nm = ids.map(i => (BASINS.features.find(f => f.properties.id === i)||{properties:{}}).properties.name).filter(x=>x);
+  return nm.map(n => `<div>${esc(n)}</div>`).join("");
+}
+function basRow(p){ const ids = String(p.bas||"").split(",").filter(x=>x).map(Number), n = ids.length;
+  const fx = n ? `<div class="basnames" data-ids="${ids.join(",")}">${basNames(ids)}</div>` : "";
+  if (n && !BASINS) loadBasins().then(ok => { if (ok) document.querySelectorAll(".basnames").forEach(e => e.innerHTML = basNames(e.dataset.ids.split(",").map(Number))); });
   return (n ? `${n} <span style="color:var(--muted)">(highlighted <span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${HL};vertical-align:-1px"></span>)</span>` : `<span style="color:var(--muted)">none listed</span>`) + fx; }
 let currentPopup = null;
 // canal details: fixed panel on the right edge of the map, plus a marker at the clicked point
 let clickMarker = null;
 function openCanalPopup(lngLat, html, props){
+  const ll = Array.isArray(lngLat) ? {lng:lngLat[0], lat:lngLat[1]} : lngLat;
+  const la = ll.lat.toFixed(5), lo = ll.lng.toFixed(5);
+  html += `<div class="gnote">Superscript numbers next to a field give its entry number in the Data dictionary.</div>`;
   document.getElementById("info-body").innerHTML = html;
+  document.querySelectorAll("#info-body .segstrip b[data-seg]").forEach(b => b.onclick = () => openSegment(b.dataset.seg));
   document.getElementById("info").style.display = "block";
   document.getElementById("info").scrollTop = 0;
   if (!clickMarker){ const el=document.createElement("div"); el.className="click-dot"; clickMarker = new maplibregl.Marker({element:el}); }
   clickMarker.setLngLat(lngLat).addTo(map);
-  currentPopup = props.id; highlightBasins(props.bas);
+  currentPopup = props.id; currentParent = props.parent || null; highlightBasins(props.bas);
   focusKey = (props.sys !== undefined && props.sys !== null && props.sys !== "") ? String(props.sys) : ((props.nets||"").split("|").filter(Boolean)[0] || null);
   applyFocus();
 }
-function closeInfo(){ document.getElementById("info").style.display = "none"; if (clickMarker) clickMarker.remove(); currentPopup = null; highlightBasins(""); focusKey = null; applyFocus(); }
+function closeInfo(){ document.getElementById("info").style.display = "none"; if (clickMarker) clickMarker.remove(); currentPopup = null; currentParent = null; highlightBasins(""); focusKey = null; applyFocus(); }
 // focus: keep the clicked canal's IBT system in colour, dim everything else
 let focusKey = null;
 const DIM = "#b9acd6";
@@ -706,7 +822,7 @@ function esc(t){ return String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<
 function shownFeatures(){
   return DATA.features.map(f => f.properties).filter(p => {
     const lin=p.lin||"none", src=p.wsrc||"none";
-    return filters.lin.has(lin) && filters.src.has(src) && (p.len||0) >= filters.minlen; });
+    return filters.lin.has(lin) && filters.src.has(src) && (p.plen||p.len||0) >= filters.minlen; });
 }
 function niceMax(x){ if (x<=0) return 1; const e=Math.pow(10,Math.floor(Math.log10(x))), m=x/e;
   return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*e; }
@@ -718,6 +834,29 @@ function quant(a, q){ if (!a.length) return NaN; const s=a, pos=(s.length-1)*q, 
   return s[b+1]!==undefined ? s[b]+(pos-b)*(s[b+1]-s[b]) : s[b]; }
 function sorted(a){ return a.filter(x=>x!==undefined&&x!==null&&!isNaN(x)).sort((x,y)=>x-y); }
 function trunc(t, n){ return t.length>n ? t.slice(0,n-1)+"…" : t; }
+// Stats work per canal: the segments of a split canal are put back together.
+// width (and the lining features) = length-weighted mean over the segments: sum(value x segment length) / sum(segment length);
+// lining = lined if more of its length is lined than unlined; len = total length of the canal's segments shown.
+function byCanal(P){
+  const G = new Map();
+  for (const p of P){ const k = p.parent || p.id; let g = G.get(k);
+    if (!g){ g = {segs:[]}; G.set(k, g); } g.segs.push(p); }
+  const out = [];
+  for (const [k, g] of G){
+    const S = g.segs.sort((a,b) => (a.seg||0) - (b.seg||0));
+    if (S.length === 1 && !S[0].parent){ out.push(S[0]); continue; }
+    const len = S.reduce((t,p) => t + (p.len||0), 0);
+    const lw = key => { let a=0, b=0; for (const p of S) if (p[key]!==undefined && p[key]!==null && !isNaN(p[key])){ a += p[key]*(p.len||0); b += p.len||0; } return b ? a/b : undefined; };
+    const km = l => S.filter(p => p.lin===l).reduce((t,p) => t + (p.len||0), 0);
+    const kL = km("lined"), kU = km("unlined"), kE = S.filter(p => p.lsrc==="esri").reduce((t,p) => t + (p.len||0), 0);
+    const ws = S.map(p => p.w).filter(x => x!==undefined);
+    out.push(Object.assign({}, S[0], {id:S[0].id, len, nseg:S.length, w:lw("w"), wmin:ws.length?Math.min(...ws):undefined, wmax:ws.length?Math.max(...ws):undefined,
+      vd:lw("vd"), rg:lw("rg"), wv:lw("wv"), pl:lw("pl"), lin:(kL||kU) ? (kL>=kU ? "lined" : "unlined") : undefined,
+      linedKm:kL, knownKm:kL+kU, lsrc: kE >= len/2 ? "esri" : S[0].lsrc}));
+  }
+  return out;
+}
+function wRange(p){ return p.nseg > 1 && p.wmin!==undefined ? ` (${nfmt(p.wmin,1)}–${nfmt(p.wmax,1)} m along the canal, ${p.nseg} segments)` : ""; }
 function cname(p){ return p.name_tr || p.name || (p.cn ? `Unnamed Canal connected to ${p.cn}` : "Unnamed Canal"); }
 function sname(p){ return p.sys_tr || p.sys_name || "Unnamed network"; }
 
@@ -921,13 +1060,13 @@ function hideTip(){ tipEl().style.display="none"; }
 function sec(title, note, body){ return `<section class="cs"><h4>${title}</h4>${body}</section>`; }   // notes under chart titles are hidden (kept in the calls for reference)
 
 function widthStats(P, W){
-  const ws = P.filter(p=>p.w!==undefined).sort((a,b)=>b.w-a.w);
+  const ws = byCanal(P).filter(p=>p.w!==undefined).sort((a,b)=>b.w-a.w);
   if (!ws.length) return "<p>No canals with a width under the current filters.</p>";
   const pts = ws.map((p,i)=>({x:i+1, y:p.w, tip:`<b>${esc(cname(p))}</b> (${p.cc})<br>#${nfmt(i+1)} · ${nfmt(p.w,1)} m`}));
   const med = quant(sorted(ws.map(p=>p.w)),.5);
   let h = "";
-  const top = ws.slice(0,50).map(p=>({act:'canal:'+p.id, label:`${p.cc} · ${cname(p)}`, value:p.w, tip:`<b>${esc(cname(p))}</b> (${p.cc})<br>${nfmt(p.w,1)} m · ${nfmt(p.len,1)} km long<br>${esc(sname(p))}`}));
-  h += sec("Widest 50 main canals", "", hbars(top, {W, unit:" m", d:1, labelW:Math.min(260, W*0.4)}));
+  const top = ws.slice(0,50).map(p=>({act:'canal:'+p.id, label:`${p.cc} · ${cname(p)}`, value:p.w, tip:`<b>${esc(cname(p))}</b> (${p.cc})<br>${nfmt(p.w,1)} m${p.nseg>1?" (length-weighted)":""} · ${nfmt(p.len,1)} km long<br>${esc(sname(p))}` + widthSpark(p)}));
+  h += sec("Widest 50 main canals", "Split canals use their length-weighted mean width over all segments.", hbars(top, {W, unit:" m", d:1, labelW:Math.min(260, W*0.4)}));
   const by = {}; for (const p of ws) (by[p.cc] ||= []).push(p.w);
   const rows = Object.entries(by).filter(([,a])=>a.length>=20).map(([cc,a])=>{ a=sorted(a); return {cc, n:a.length, mid:quant(a,.5), lo:quant(a,.25), hi:quant(a,.75)}; })
     .sort((a,b)=>b.mid-a.mid).map(r=>({act:'cc:'+r.cc, label:`${r.cc} (${r.n})`, mid:r.mid, lo:r.lo, hi:r.hi, tip:`<b>${r.cc}</b> · ${r.n} canals<br>median ${nfmt(r.mid,1)} m<br>middle half ${nfmt(r.lo,1)}–${nfmt(r.hi,1)} m`}));
@@ -946,18 +1085,18 @@ function lengthStats(P, W){
     hbars(top, {W, unit:" km", labelW:Math.min(280, W*0.42)}));
   // named canals split into several pieces (e.g. California Aqueduct) are summed: same name within the same IBT system
   const byName = {};
-  for (const p of P){ if (!(p.len>0)) continue; const nm = p.name_tr || p.name;
+  for (const p of byCanal(P)){ if (!(p.len>0)) continue; const nm = p.name_tr || p.name;
     const key = nm ? `${p.sys}|${nm}` : `id|${p.id}`; const g = (byName[key] ||= {p, km:0, n:0, longest:p});
     g.km += p.len; g.n++; if (p.len > g.longest.len) g.longest = p; }
   const lc = Object.values(byName).sort((a,b)=>b.km-a.km).slice(0,50).map(g=>({act:'canal:'+g.longest.id, label:`${g.p.cc} · ${cname(g.p)}`, value:g.km,
-    tip:`<b>${esc(cname(g.p))}</b> (${g.p.cc})<br>${nfmt(g.km,1)} km${g.n>1?` in ${g.n} sections (longest ${nfmt(g.longest.len,1)} km)`:""}${g.n===1&&g.p.w!==undefined?` · ${nfmt(g.p.w,1)} m wide`:""}<br>${esc(sname(g.p))}`}));
+    tip:`<b>${esc(cname(g.p))}</b> (${g.p.cc})<br>${nfmt(g.km,1)} km${g.n>1?` in ${g.n} sections (longest ${nfmt(g.longest.len,1)} km)`:""}${g.n===1&&g.p.w!==undefined?` · ${nfmt(g.p.w,1)} m wide${g.p.nseg>1?" (length-weighted)":""}`:""}<br>${esc(sname(g.p))}`}));
   h += sec("Top 50 individual canals by length", "Length of each named canal (sections with the same name in the same IBT system are added together), not its whole network.",
     hbars(lc, {W, unit:" km", d:0, labelW:Math.min(280, W*0.42)}));
-  const SP = P.filter(p=>p.w!==undefined && p.len>0);
+  const SP = byCanal(P).filter(p=>p.w!==undefined && p.len>0);
   h += sec("Canal length vs predicted width",
-    "Coloured by lining. Length on a log scale. Dashed lines = best fit for lined and unlined canals.",
+    "One dot per canal (split canals: whole length, length-weighted width; lined if most of the length is lined). Length on a log scale. Dashed lines = best fit for lined and unlined canals.",
     `<div class="clg"><span><i style="background:${COL.lined}"></i>Lined</span><span><i style="background:${COL.unlined}"></i>Unlined</span><span><i style="background:${COL.none}"></i>No lining estimate</span></div>` +
-    scatter(SP.map(p=>({act:'canal:'+p.id, x:p.len, y:p.w, c:COL[p.lin||"none"], tip:`<b>${esc(cname(p))}</b> (${p.cc})<br>${nfmt(p.len,1)} km · ${nfmt(p.w,1)} m · ${p.lin||"no lining estimate"}`})),
+    scatter(SP.map(p=>({act:'canal:'+p.id, x:p.len, y:p.w, c:COL[p.lin||"none"], tip:`<b>${esc(cname(p))}</b> (${p.cc})<br>${nfmt(p.len,1)} km · ${nfmt(p.w,1)} m${wRange(p)} · ${p.lin||"no lining estimate"}`})),
       {W, H:340, xLabel:"Canal length (km, log scale)", yLabel:"Predicted width (m)",
        fits:["unlined","lined"].map(l=>({color:COL[l], pts:SP.filter(p=>p.lin===l).map(p=>({x:p.len, y:p.w}))}))}));
   const byc = {}; for (const p of P) byc[p.cc] = (byc[p.cc]||0) + (p.len||0);
@@ -968,7 +1107,7 @@ function lengthStats(P, W){
 }
 
 function liningStats(P, W){
-  const E = P.filter(p => p.lsrc==="esri" && (p.lin==="lined" || p.lin==="unlined"));
+  const E = byCanal(P).filter(p => p.lsrc==="esri" && (p.lin==="lined" || p.lin==="unlined"));
   if (E.length < 10) return "<p>Too few canals with Esri lining under the current filters.</p>";
   const grp = k => ["lined","unlined"].map(l => ({name: l==="lined"?"Lined":"Unlined", color:ST[l], vals: sorted(E.filter(p=>p.lin===l).map(p=>p[k]))}));
   const nL = E.filter(p=>p.lin==="lined").length;
@@ -981,10 +1120,12 @@ function liningStats(P, W){
     violins(grp("wv"), {W:vw, title:"Width variation along the canal (IQR ÷ median)", max:3, d:2}) + `</div>`;
   let h = sec("Lined vs unlined canals", "",
     legend + grid);
-  const by = {}; for (const p of E){ const b=(by[p.cc] ||= {n:0, l:0}); b.n++; if (p.lin==="lined") b.l++; }
-  const rows = Object.entries(by).filter(([,b])=>b.n>=20).map(([cc,b])=>({cc, n:b.n, s:100*b.l/b.n})).sort((a,b)=>b.s-a.s)
-    .map(r=>({label:`${r.cc} (${r.n})`, value:r.s, tip:`<b>${r.cc}</b><br>${nfmt(r.s,0)}% lined of ${r.n} canals`}));
-  if (rows.length) h += sec("Share of main canals that are lined, by country", "Number of canals in brackets.", hbars(rows, {W, unit:"%", labelW:90, max:100, color:ST.lined}));
+  const by = {}; for (const p of E){ const b=(by[p.cc] ||= {n:0, l:0, k:0}); b.n++;
+    const kk = p.knownKm!==undefined ? p.knownKm : (p.len||0), ll = p.linedKm!==undefined ? p.linedKm : (p.lin==="lined" ? p.len||0 : 0);
+    b.k += kk; b.l += ll; }
+  const rows = Object.entries(by).filter(([,b])=>b.n>=20 && b.k>0).map(([cc,b])=>({cc, n:b.n, s:100*b.l/b.k, km:b.k})).sort((a,b)=>b.s-a.s)
+    .map(r=>({label:`${r.cc} (${r.n})`, value:r.s, tip:`<b>${r.cc}</b><br>${nfmt(r.s,0)}% of ${nfmt(r.km)} km lined (${r.n} canals)`}));
+  if (rows.length) h += sec("Share of main-canal length that is lined, by country", "By length, so partly lined canals count for their lined part. Number of canals in brackets.", hbars(rows, {W, unit:"%", labelW:90, max:100, color:ST.lined}));
   return h;
 }
 
@@ -1215,6 +1356,115 @@ function closeStats(){ document.getElementById("cmodal").style.display="none"; h
 document.querySelectorAll("#stats-btns button").forEach(b => b.onclick = () => openStats(b.dataset.s));
 document.getElementById("cclose").onclick = closeStats;
 document.getElementById("cmodal").addEventListener("click", e => { if (e.target.id==="cmodal") closeStats(); });
+// ---------------- data dictionary ----------------
+// Each entry: [term, regex that finds the term in the viewer's text, explanation]. Numbers follow the order below.
+// Every place a term appears in the panels, popups, tooltips and stats windows gets a superscript number
+// (added automatically to the page text; chart axis text drawn in SVG is left alone). Clicking a number opens the entry.
+const GLOSS = [
+ ["Canals and networks", [
+  ["IBT (inter-basin transfer)", String.raw`\bIBTs?\b`, "A canal that carries water from one river basin to another, here meaning it crosses the boundary between two HydroBASINS level-5 basins."],
+  ["IBT network / IBT system", String.raw`\bIBT (?:networks?|[Ss]ystems?)\b(?! length)`, "All connected IBT canals that form one transfer scheme. Each network is named after its primary canal: the named canal with the highest width² × length score (width² stands in for discharge)."],
+  ["IBT system length", String.raw`\bIBT system length\b`, "Total length of every canal in the IBT network, main and minor canals together."],
+  ["IBT id", String.raw`\bIBT id\b`, "Unique id of a canal: IBT_<country code>_<number>. Long canals that were split carry a segment suffix (_S01, _S02, …)."],
+  ["Main canals", String.raw`\b[Mm]ain canals?\b|\bcanals (?:atleast )?>20km\b`, "IBT canals at least 20 km long. These are the canals with a modelled width and lining."],
+  ["Minor IBT canals", String.raw`\b[Mm]inor (?:IBT )?canals\b`, "The remaining, shorter IBT canals (smaller canals, ditches and drains). Shown in white; some have a provisional Planet-only width and lining."],
+  ["Individual canal name", String.raw`\bIndividual canal name\b`, "Name of this canal from OpenStreetMap or national hydrography, with an English transliteration where the original is in another script. \"Unnamed\" if none exists."],
+  ["Canal length", String.raw`\bCanal length\b`, "Length of this canal. For a split canal, the length of the whole canal (the segment length is shown next to Segment)."],
+  ["Segment", String.raw`\bSegment\b`, "Canals longer than 75 km are split into equal parts of at most 50 km. Each segment gets its own width and lining, because both can change along a long canal."],
+  ["Source (GRAIN / 3DHP)", String.raw`\bGRAIN v1\.[01]\b|\bUSGS 3DHP\b`, "Dataset the canal line comes from: GRAIN v1.0/v1.1 (global IBT canals) or, for the United States, the USGS 3D Hydrography Program (3DHP)."]]],
+ ["Basins", [
+  ["L5 basins (HydroBASINS)", String.raw`\bL5 basins?\b|\bHydroBasin L5\b|\bHydroBASINS\b`, "Level-5 river basins from HydroBASINS (Lehner & Grill 2013). The canal's basins are highlighted in yellow with dashed outlines."],
+  ["Basin name", String.raw`\bSWORD\b|\bsub-basin \d+\/\d+ from mouth\b`, "Each basin is named after its main river in SWORD v17c (the SWOT River Database): the named river with the largest drainage area running at least 5 km through it. If no named river runs through the basin, the nearest named river within 50 km is used. A river shared by several basins gets a qualifier: the largest other river in the basin (\"Danube · Olt\"), or otherwise Lower / Middle / Upper plus the basin's place along the river counted from the mouth: \"Middle Indus (sub-basin 5/12 from mouth)\" is the 5th of the 12 Indus basins in the viewer, counting upstream from the sea (basins the river flows through or runs next to). Different rivers with the same name are numbered separately."]]],
+ ["Width", [
+  ["Modelled width range", String.raw`\bModelled width range\b`, "80% range for the modelled width: in cross-validation the true width fell inside this range 80% of the time (10th to 90th percentile)."],
+  ["Modelled width", String.raw`\bModelled width\b`, "Best estimate of the canal's water-surface width in metres. A model combines the Esri and Planet measurements, trained on hand-measured (ground-truth) canal widths."],
+  ["Width class", String.raw`\bWidth class\b`, "Line thickness on the map shows the modelled width in four classes: Small (< 10 m), Medium (10–20 m), Large (20–40 m) and Very large (≥ 40 m). The legend draws the lines at the thickness they have at the current zoom. Click a canal for its exact width."],
+  ["Predicted width", String.raw`\bPredicted width\b`, "Same as modelled width."],
+  ["Width ESRI", String.raw`\bWidth ESRI\b|\bESRI World Imagery\b`, "Width measured on Esri World Imagery (sub-metre resolution), as the median over the image boxes placed along the canal."],
+  ["Width Planet", String.raw`\bWidth \(?Planet\)?|\bPlanetScope\b`, "Width measured on PlanetScope imagery (about 3 m resolution), as the median over the image boxes along the canal. Coarser than Esri but more recent and available almost everywhere."],
+  ["Esri + Planet", String.raw`\bEsri \+ Planet\b`, "The combined model that uses both Esri and Planet measurements. Used when both are available; otherwise the model falls back to the one that is."],
+  ["Valid observations", String.raw`\bValid observations\b|\bValid image boxes\b`, "Number of image boxes along the canal (about 15 per canal or segment) where the water width could be measured, per imagery source."],
+  ["Measured width (ground truth)", String.raw`\b[Mm]easured width\b|\bground[- ]truth\b`, "Width measured by hand on high-resolution imagery for the training and validation canals."],
+  ["Length-weighted width", String.raw`\b[Ll]ength-weighted\b`, "Width of a split canal as a whole, used in the stats windows: each segment's width times its length, summed and divided by the canal's total length. Long segments count more than short ones. The stats also treat a split canal as lined if more of its length is lined than unlined, and the lined shares are by length."],
+  ["Width variation (IQR ÷ median)", String.raw`\bIQR\b`, "How much the measured width changes along a canal: the interquartile range of the box widths divided by their median."]]],
+ ["Lining", [
+  ["Lined / Unlined", String.raw`\bLined\b|\bUnlined\b`, "Lined: the canal bed and banks are covered with concrete, masonry or a similar hard surface. Unlined: an earthen canal."],
+  ["p(lined)", String.raw`\bp\(lined\)`, "Model probability that the canal is lined, from 0 to 1. The canal is called lined when p ≥ 0.5."],
+  ["Lining source", String.raw`\bLining source\b`, "Imagery the lining call is based on: esri (main canals) or planet."],
+  ["Provisional", String.raw`\bprovisional\b|\bLining \(Planet\)`, "Planet-only lining for minor canals. Provisional because it calls canals lined more often than the Esri model does."],
+  ["Water-edge roughness", String.raw`\bWater-edge roughness\b`, "How irregular the water edge is in the image boxes (m). Lined canals have straight, smooth edges."],
+  ["Distance to vegetation", String.raw`\bDistance from bank to nearest vegetation\b`, "Distance from the water edge to the nearest vegetation (m). Lined canals usually have a bare strip along the bank."]]],
+ ["Accuracy metrics", [
+  ["n", String.raw`^n$`, "Number of canals in the comparison."],
+  ["r (correlation)", String.raw`^r$`, "Pearson correlation between modelled and measured width (1 = perfect agreement in pattern)."],
+  ["R²", String.raw`R²`, "Share of the variation explained by the fitted line (0 to 1)."],
+  ["MAE", String.raw`\bMAE\b`, "Mean absolute error: the average size of the miss, in metres. MAE = (1/n) · Σ |ŷ − y|."],
+  ["RMSE", String.raw`\bRMSE\b`, "Root-mean-square error: like MAE but gives more weight to large misses. RMSE = √[(1/n) · Σ (ŷ − y)²]."],
+  ["Median error", String.raw`\b[Mm]edian (?:width )?error\b`, "Typical size of the miss as a percentage of the measured width: median(|ŷ − y| / y) × 100%."],
+  ["Median bias", String.raw`\bMedian bias\b`, "Typical over- (+) or under-prediction (−) as a percentage of the measured width."],
+  ["Cross-validation", String.raw`\b[Cc]ross-validation\b`, "Testing the model on canals it was not trained on, by holding out part of the ground truth in turn. All accuracy numbers shown come from these held-out canals."],
+  ["AUC", String.raw`\bAUC\b`, "Area under the ROC curve: the chance that a random lined canal gets a higher p(lined) than a random unlined canal (0.5 = guessing, 1 = perfect)."],
+  ["Accuracy", String.raw`\bAccuracy\b`, "Share of all canals classified correctly: (TP + TN) / (TP + TN + FP + FN), at a 0.5 cut-off."],
+  ["Precision", String.raw`\bPrecision\b`, "Of the canals called lined, the share that really are lined: TP / (TP + FP)."],
+  ["Recall", String.raw`\bRecall\b`, "Of the truly lined canals, the share that were found: TP / (TP + FN)."],
+  ["F1 score", String.raw`\bF1(?: score)?\b`, "Harmonic mean of precision and recall for lined canals: 2 × Precision × Recall / (Precision + Recall)."],
+  ["TP · TN · FP · FN", String.raw`\b(?:TP|TN|FP|FN)\b`, "True positive (lined called lined), true negative (unlined called unlined), false positive (unlined called lined), false negative (lined called unlined)."]]]
+];
+const GL = []; GLOSS.forEach(([, items]) => items.forEach(it => GL.push({term:it[0], re:it[1], def:it[2], n:GL.length + 1})));
+// try longer terms first so "Modelled width range" wins over "Modelled width", "IBT network" over "IBT"
+const GL_ORDER = [...GL].sort((a, b) => b.re.length - a.re.length);
+const GL_RE = new RegExp(GL_ORDER.map(g => `(${g.re})`).join("|"), "g");
+const GL_SKIP = "svg,.gwrap,script,style,textarea,input,sup.gref,.gloss,#titlebox,.basin-label,.maplibregl-ctrl-attrib,#lock";
+const glDone = new WeakSet();
+function glossAnnotate(root){
+  if (!root || (root.nodeType !== 1 && root.nodeType !== 3)) return;
+  const nodes = [];
+  if (root.nodeType === 3) nodes.push(root);
+  else { if (root.closest && root.closest(GL_SKIP)) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let t; while ((t = w.nextNode())) nodes.push(t); }
+  for (const t of nodes){
+    if (glDone.has(t) || !t.parentElement || t.parentElement.closest(GL_SKIP) || !t.nodeValue.trim()) continue;
+    glDone.add(t);
+    const txt = t.nodeValue; GL_RE.lastIndex = 0;
+    let m, last = 0, frag = null; const seen = new Set();
+    while ((m = GL_RE.exec(txt))){
+      if (!m[0]) { GL_RE.lastIndex++; continue; }
+      const g = GL_ORDER[m.slice(1).findIndex(x => x !== undefined)];
+      const nx = t.nextSibling;
+      if (seen.has(g.n) || (m.index + m[0].length === txt.length && nx && nx.nodeType === 1 && nx.matches("sup.gref"))) continue;
+      seen.add(g.n); frag = frag || document.createDocumentFragment();
+      const a = document.createTextNode(txt.slice(last, m.index + m[0].length)); glDone.add(a); frag.appendChild(a);
+      const sup = document.createElement("sup"); sup.className = "gref"; sup.dataset.g = g.n; sup.textContent = g.n; sup.title = g.term;
+      frag.appendChild(sup); last = m.index + m[0].length;
+    }
+    if (!frag) continue;
+    const rest = document.createTextNode(txt.slice(last)); glDone.add(rest); frag.appendChild(rest);
+    // keep text + numbers in one inline box, so flex/grid rows (legend labels) do not split them apart
+    const wrap = document.createElement("span"); wrap.className = "gwrap"; wrap.appendChild(frag);
+    t.parentNode.replaceChild(wrap, t);
+  }
+}
+function openGlossary(n){
+  const box = document.getElementById("cmodal"); box.style.display = "flex";
+  document.getElementById("ctitle").textContent = "Data dictionary";
+  document.getElementById("csub").textContent = "Superscript numbers across the viewer point to these entries.";
+  document.querySelectorAll("#stats-btns button").forEach(b => b.classList.remove("on"));
+  const body = document.getElementById("cbody");
+  body.innerHTML = `<div class="gloss">` + GLOSS.map(([grp, items]) => `<h4>${esc(grp)}</h4>` + items.map(it => {
+    const g = GL.find(x => x.term === it[0]);
+    return `<div class="gi" id="gloss-${g.n}"><span class="gn">${g.n}.</span><div><b>${esc(g.term)}</b><div class="gd">${esc(g.def)}</div></div></div>`; }).join("")).join("") + `</div>`;
+  body.scrollTop = 0;
+  if (n){ const el = document.getElementById("gloss-" + n); if (el){ el.scrollIntoView({block:"start"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1500); } }
+}
+document.getElementById("gloss-btn").onclick = () => openGlossary();
+document.addEventListener("click", e => { const s = e.target.closest && e.target.closest("sup.gref"); if (s){ e.preventDefault(); e.stopPropagation(); openGlossary(+s.dataset.g); } }, true);
+let glPending = new Set(), glQueued = false;
+new MutationObserver(ms => {
+  for (const m of ms){ if (m.type === "characterData") glPending.add(m.target); else m.addedNodes.forEach(x => glPending.add(x)); }
+  if (!glQueued){ glQueued = true; requestAnimationFrame(() => { glQueued = false; const p = glPending; glPending = new Set(); p.forEach(x => x.isConnected && glossAnnotate(x)); }); }
+}).observe(document.body, {childList:true, subtree:true, characterData:true});
+glossAnnotate(document.body);
+
 document.addEventListener("keydown", e => { if (e.key==="Escape" && document.getElementById("cmodal").style.display==="flex"){ closeStats(); e.stopImmediatePropagation(); } });
 document.getElementById("cbody").addEventListener("mousemove", e => {
   const h = e.target.closest(".hit"); if (h) showTip(h.dataset.tip, e.clientX, e.clientY); else if (!e.target.classList.contains("ov")) hideTip(); });

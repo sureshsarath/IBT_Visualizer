@@ -9,9 +9,9 @@
  },
  "files": {
   "ibt_main_canals.geojson": {
-   "iv": "7sxl1uhQx74AAAAAAAAAAA==",
-   "size": 9615992,
-   "mac": "d71b790b841540d63753cd8ae4ba3f11322cfe37d49c312381a259a641643a48"
+   "iv": "8d5Cyk8eqfwAAAAAAAAAAA==",
+   "size": 13327750,
+   "mac": "3b47eb48e93ac4b5aa856d278fc4d7583b0306d4309e410049dcb1fa274dba53"
   },
   "ibt_other_canals.pmtiles": {
    "iv": "1q2zrkpfCoYAAAAAAAAAAA==",
@@ -24,9 +24,9 @@
    "mac": "ee46d216210a86c842fc09f76d1cffb69cfe155eec3bf40c2f1d3d2acc58a170"
   },
   "ibt_hydrobasins_lev05.geojson": {
-   "iv": "8PaQ2u3EbAAAAAAAAAAAAA==",
-   "size": 5732589,
-   "mac": "b231898d1d98a702f92239efbad74efbdddb0155fcdb0fe6409f349d7f36e2ff"
+   "iv": "mEk+NSouOZoAAAAAAAAAAA==",
+   "size": 5810292,
+   "mac": "703bef8f559970e68406606dbdb1489711d907b307705a3f89b6d2f8f1d2c57e"
   },
   "ibt_country_counts.geojson": {
    "iv": "clnPRxsvNZoAAAAAAAAAAA==",
