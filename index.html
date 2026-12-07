@@ -83,8 +83,8 @@
   #theme-btn{font:600 11px system-ui,sans-serif;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:6px;padding:4px 8px;cursor:pointer;white-space:nowrap}
   body.dark{color-scheme:dark;--bg:#0f1e36;--ink:#f1f5fb;--ink2:#c8d3e4;--muted:#8fa1bd;--line:#2c4470;--chip:#1a2e4f}
   body.dark select,body.dark input[type=search]{background:#1a2e4f;color:var(--ink);border-color:var(--line)}
-  body.dark #measure-btn,body.dark #measure-box button,body.dark .seg button{background:#1a2e4f;color:var(--ink);border-color:var(--line)}
-  body.dark #measure-btn.on,body.dark .seg button.on{background:#f1f3f5;color:#0f1e36}
+  body.dark #measure-btn,body.dark #coord-btn,body.dark #measure-box button,body.dark #coord-box button,body.dark .seg button{background:#1a2e4f;color:var(--ink);border-color:var(--line)}
+  body.dark #measure-btn.on,body.dark #coord-btn.on,body.dark .seg button.on{background:#f1f3f5;color:#0f1e36}
   body.dark .switch span{background:#3a434b}
   body.dark .switch input:checked+span{background:#f1f3f5}
   body.dark .switch input:checked+span:after{background:#0f1e36}
@@ -168,9 +168,9 @@
   #toggle{display:none}
   .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .tools .sw-row{display:flex;gap:16px;align-items:center}
-  #measure-btn{font:600 12px system-ui,sans-serif;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 10px;cursor:pointer;color:var(--ink)}
-  #measure-btn svg{width:15px;height:15px}
-  #measure-btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  #measure-btn,#coord-btn{font:600 12px system-ui,sans-serif;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 10px;cursor:pointer;color:var(--ink)}
+  #measure-btn svg,#coord-btn svg{width:15px;height:15px}
+  #measure-btn.on,#coord-btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
   .switch{display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none}
   .switch input{display:none}
   .switch span{width:32px;height:18px;border-radius:9px;background:#c9cfd5;position:relative;transition:.15s}
@@ -180,6 +180,13 @@
   #measure-box{margin-top:8px;background:var(--chip);border-radius:8px;padding:8px 10px;display:none;font-size:12.5px}
   #measure-box b{font-size:17px;display:block;font-variant-numeric:tabular-nums}
   #measure-box .hint{color:var(--muted);font-size:11px;margin-top:3px}
+  #coord-box{margin-top:8px;background:var(--chip);border-radius:8px;padding:8px 10px;display:none;font-size:12.5px}
+  #coord-box .hint{color:var(--muted);font-size:11px;margin-top:3px}
+  #coord-box .mpt-row{display:flex;gap:4px;margin-top:4px}
+  #c-coord{flex:1;min-width:0;font:12.5px ui-monospace,Consolas,monospace;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+  #coord-box button{font:inherit;font-size:11.5px;margin-top:6px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 8px;cursor:pointer}
+  #coord-box #c-copy{margin-top:0;white-space:nowrap}
+  body.dark #c-coord{background:#1a2e4f;color:var(--ink);border-color:var(--line)}
   #measure-box button{font:inherit;font-size:11.5px;margin-top:6px;margin-right:4px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 8px;cursor:pointer}
   .range{color:var(--ink2)}
   .rangebar{position:relative;height:12px;margin:5px 0 3px;width:100%;max-width:170px;overflow:hidden}
@@ -228,6 +235,7 @@
   <h2 style="margin-top:0">Tools</h2>
   <div class="tools">
     <button id="measure-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></svg>Measure distance</button>
+    <button id="coord-btn" type="button" title="Click on the map to get a point's coordinates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Get coordinates</button>
     <div class="sw-row"><label class="switch"><input type="checkbox" id="hide-canals"><span></span>Hide canals</label>
     <label class="switch" title="Hide the clicked canal's basins (outline and names) on the map"><input type="checkbox" id="basin-names"><span></span>Hide basins</label></div>
   </div>
@@ -235,6 +243,10 @@
     <div id="m-seg" class="hint"></div>
     <div class="hint" id="m-hint">Click on the map to add points. Double-click or Enter to finish the line, Esc to stop measuring.</div>
     <button id="m-new">New line</button><button id="m-close">Stop measuring</button></div>
+  <div id="coord-box"><span style="color:var(--muted)">Point coordinates (lat, lon)</span>
+    <div class="mpt-row"><input id="c-coord" type="text" readonly placeholder="Click on the map" title="Latitude, longitude of the point (WGS84, decimal degrees)"><button id="c-copy" type="button" title="Copy coordinates to the clipboard">Copy</button></div>
+    <div class="hint">Click anywhere on the map to drop a point. Esc to stop.</div>
+    <button id="c-close" type="button">Stop</button></div>
 
 </div>
 <div id="stats-panel">
@@ -622,12 +634,12 @@ function othersPopupHTML(p){
 let hoverId = null;
 function bindInteraction(){
   for (const id of MINOR_LAYERS){
-    map.on("mouseenter", id, () => { if (!measuring) map.getCanvas().style.cursor = "pointer"; });
-    map.on("mouseleave", id, () => { if (!measuring) map.getCanvas().style.cursor = ""; });
+    map.on("mouseenter", id, () => { if (!measuring && !picking) map.getCanvas().style.cursor = "pointer"; });
+    map.on("mouseleave", id, () => { if (!measuring && !picking) map.getCanvas().style.cursor = ""; });
   }
   // one click handler: main canals first (3 px tolerance), then thin minor canals (5 px); empty map clears the focus
   map.on("click", e => {
-    if (measuring) return;
+    if (measuring || picking) return;
     const box = r => [[e.point.x-r, e.point.y-r],[e.point.x+r, e.point.y+r]];
     const mainL = ["canals-solid","canals-dash"].filter(l => map.getLayer(l) && map.getLayoutProperty(l,"visibility") !== "none");
     const main = mainL.length ? map.queryRenderedFeatures(box(3), {layers:mainL}) : [];
@@ -639,14 +651,14 @@ function bindInteraction(){
   });
   for (const id of ["canals-solid","canals-dash"]){
     map.on("mousemove", id, e => {
-      if (measuring) return;
+      if (measuring || picking) return;
       map.getCanvas().style.cursor = "pointer";
       const f = e.features[0]; if (!f) return;
       if (hoverId!==null) map.setFeatureState({source:"canals", id:hoverId, ...(isPM?{sourceLayer:SOURCE_LAYER}:{})}, {hover:false});
       hoverId = f.id; map.setFeatureState({source:"canals", id:hoverId, ...(isPM?{sourceLayer:SOURCE_LAYER}:{})}, {hover:true});
     });
     map.on("mouseleave", id, () => {
-      if (measuring) return;
+      if (measuring || picking) return;
       map.getCanvas().style.cursor = "";
       if (hoverId!==null) map.setFeatureState({source:"canals", id:hoverId, ...(isPM?{sourceLayer:SOURCE_LAYER}:{})}, {hover:false});
       hoverId = null;
@@ -786,6 +798,7 @@ document.querySelectorAll("#basemap button").forEach(btn => btn.onclick = () => 
 
 // ---------------- measurement tool ----------------
 let measuring = false, mPts = [], mDone = false, mCursor = null;
+let picking = false, cPt = null;
 const R_EARTH = 6371008.8;
 function hav(a, b){ const r=Math.PI/180, dLat=(b[1]-a[1])*r, dLon=(b[0]-a[0])*r;
   const h=Math.sin(dLat/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dLon/2)**2; return 2*R_EARTH*Math.asin(Math.sqrt(h)); }
@@ -810,8 +823,13 @@ function addMeasureLayers(){
   map.addLayer({id:"m-case", type:"line", source:"measure", filter:["==",["geometry-type"],"LineString"], paint:{"line-color":"#000","line-width":5,"line-opacity":0.5}});
   map.addLayer({id:"m-line", type:"line", source:"measure", filter:["==",["geometry-type"],"LineString"], paint:{"line-color":"#ffe14d","line-width":2.5,"line-dasharray":[2,1]}});
   map.addLayer({id:"m-pts", type:"circle", source:"measure", filter:["==",["geometry-type"],"Point"], paint:{"circle-radius":4.5,"circle-color":"#ffe14d","circle-stroke-color":"#000","circle-stroke-width":1.5}});
+  if (!map.getSource("coordpt")){
+    map.addSource("coordpt", {type:"geojson", data:coordData()});
+    map.addLayer({id:"c-pt", type:"circle", source:"coordpt", paint:{"circle-radius":6,"circle-color":"#4dd8ff","circle-stroke-color":"#000","circle-stroke-width":2}});
+  }
 }
 function setMeasuring(on){
+  if (on && picking) setPicking(false);
   measuring = on; mPts = []; mDone = false; mCursor = null;
   document.getElementById("measure-box").style.display = on ? "block" : "none";
   measureBtn.classList.toggle("on", on);
@@ -831,6 +849,32 @@ document.addEventListener("keydown", e => { if (!measuring) return;
   if (e.key === "Enter"){ mDone = true; mCursor=null; updateMeasure(); } });
 document.getElementById("m-new").onclick = () => { mPts=[]; mDone=false; mCursor=null; updateMeasure(); };
 document.getElementById("m-close").onclick = () => setMeasuring(false);
+// ---------------- coordinate picker ----------------
+function coordData(){ return {type:"FeatureCollection", features: cPt ? [{type:"Feature", properties:{}, geometry:{type:"Point", coordinates:cPt}}] : []}; }
+function updateCoord(){
+  const src = map.getSource("coordpt"); if (src) src.setData(coordData());
+  document.getElementById("c-coord").value = cPt ? `${cPt[1].toFixed(6)}, ${cPt[0].toFixed(6)}` : "";
+}
+function setPicking(on){
+  if (on && measuring) setMeasuring(false);
+  picking = on; cPt = null;
+  document.getElementById("coord-box").style.display = on ? "block" : "none";
+  coordBtn.classList.toggle("on", on);
+  map.getCanvas().style.cursor = on ? "crosshair" : "";
+  updateCoord();
+}
+const coordBtn = document.getElementById("coord-btn");
+coordBtn.onclick = () => setPicking(!picking);
+document.getElementById("c-close").onclick = () => setPicking(false);
+map.on("click", e => { if (!picking) return; cPt = [e.lngLat.lng, e.lngLat.lat]; updateCoord(); });
+document.addEventListener("keydown", e => { if (picking && e.key === "Escape") setPicking(false); });
+document.getElementById("c-copy").onclick = async () => {
+  const inp = document.getElementById("c-coord"), btn = document.getElementById("c-copy");
+  if (!inp.value) return;
+  try { await navigator.clipboard.writeText(inp.value); }
+  catch(err){ inp.select(); try { document.execCommand("copy"); } catch(e2){} }
+  btn.textContent = "Copied"; setTimeout(() => { btn.textContent = "Copy"; }, 1200);
+};
 
 // ---------------- stats charts ----------------
 // Hand-built SVG charts drawn from the canals currently shown (filters apply).
@@ -1578,7 +1622,7 @@ document.addEventListener("mousedown", e => { if (!e.target.closest("#cpop") && 
 
 
 document.getElementById("info-close").onclick = closeInfo;
-document.addEventListener("keydown", e => { if (e.key==="Escape" && !measuring && document.getElementById("info").style.display==="block" && document.getElementById("cmodal").style.display!=="flex") closeInfo(); });
+document.addEventListener("keydown", e => { if (e.key==="Escape" && !measuring && !picking && document.getElementById("info").style.display==="block" && document.getElementById("cmodal").style.display!=="flex") closeInfo(); });
 // ---------------- theme ----------------
 const themeBtn = document.getElementById("theme-btn");
 function setTheme(dark){ document.body.classList.toggle("dark", dark); themeBtn.textContent = dark ? "Light" : "Dark"; }
