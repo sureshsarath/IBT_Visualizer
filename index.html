@@ -45,6 +45,14 @@
   .gloss .gi .gn{color:var(--muted);font-weight:600;text-align:right}
   .gloss .gi.flash{background:rgba(255,210,63,.25);transition:background .6s}
   .gloss .gd{color:var(--ink2)}
+  #imgbox{position:fixed;inset:0;z-index:40;background:rgba(6,12,24,.92);display:none;flex-direction:column}
+  #imgbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;color:#eef3fa;font-size:13px}
+  #imgbar button,#imgbar a{font:600 12px system-ui,sans-serif;background:#1a2e4f;color:#eef3fa;border:1px solid #2c4470;border-radius:6px;padding:5px 10px;margin-left:5px;cursor:pointer;text-decoration:none}
+  #imgbar button:hover,#imgbar a:hover{border-color:#c8d3e4} #imgclose{font-size:16px!important;line-height:1}
+  #imgview{flex:1;position:relative;overflow:hidden;cursor:grab;touch-action:none} #imgview.drag{cursor:grabbing}
+  #imgel{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;display:none;box-shadow:0 4px 30px rgba(0,0,0,.5)}
+  #imgmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#c8d3e4}
+  #imghint{text-align:center;color:#8fa1bd;font-size:11.5px;padding:5px}
   #stats-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
   #stats-btns button{flex:1;min-width:0;font:600 11.5px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:7px;padding:6px 4px;cursor:pointer}
   #stats-btns button svg{width:14px;height:14px}
@@ -159,6 +167,7 @@
   .coord{font-size:11.5px;color:var(--ink2);margin-top:6px} .coord a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--muted);cursor:pointer}
   #toggle{display:none}
   .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .tools .sw-row{display:flex;gap:16px;align-items:center}
   #measure-btn{font:600 12px system-ui,sans-serif;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 10px;cursor:pointer;color:var(--ink)}
   #measure-btn svg{width:15px;height:15px}
   #measure-btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -188,6 +197,10 @@
   <div id="chead"><div><h3 id="ctitle"></h3><p id="csub"></p></div><button id="cclose" type="button" title="Close (Esc)">&times;</button></div>
   <div id="cbody"></div></div></div>
 <div id="ctip"></div>
+<div id="imgbox"><div id="imgbar"><b>AGU 2026 &middot; Inter-basin water transfer canals of the world</b>
+  <span><button data-z="in" title="Zoom in (+)">+</button><button data-z="out" title="Zoom out (&minus;)">&minus;</button><button data-z="fit" title="Fit to screen (0)">Fit</button><button data-z="one" title="Full resolution (1)">100%</button><a id="imgdl" download="IBT_AGU2026_figure.jpg" title="Download">Download</a><button id="imgclose" title="Close (Esc)">&times;</button></span></div>
+  <div id="imgview"><img id="imgel" alt="AGU 2026 figure: inter-basin water transfer canals of the world" draggable="false"><div id="imgmsg">Loading figure…</div></div>
+  <div id="imghint">Scroll or pinch to zoom &middot; drag to pan &middot; double-click to zoom in</div></div>
 <div id="cpop"><button type="button" id="cpop-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Show on map</button></div>
 <div id="info"><button id="info-close" type="button" title="Close (Esc)">&times;</button><div id="info-body"></div></div>
 <div id="maint">Maintained by <a href="https://sureshsarath.github.io/" target="_blank" rel="noopener">Sarath Suresh</a>, Virginia Tech</div>
@@ -215,7 +228,8 @@
   <h2 style="margin-top:0">Tools</h2>
   <div class="tools">
     <button id="measure-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></svg>Measure distance</button>
-    <label class="switch"><input type="checkbox" id="hide-canals"><span></span>Hide canals</label>
+    <div class="sw-row"><label class="switch"><input type="checkbox" id="hide-canals"><span></span>Hide canals</label>
+    <label class="switch" title="Hide the clicked canal's basins (outline and names) on the map"><input type="checkbox" id="basin-names"><span></span>Hide basins</label></div>
   </div>
   <div id="measure-box"><span style="color:var(--muted)">Measured length</span><b id="m-total">0 m</b>
     <div id="m-seg" class="hint"></div>
@@ -231,6 +245,7 @@
     <button type="button" data-s="lining"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4c-3 5-3 11 0 16M7 4c3 5 3 11 0 16M17 4c-3 5-3 11 0 16M17 4c3 5 3 11 0 16"/></svg>Lining</button>
     <button type="button" data-s="count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Count</button>
     <button type="button" data-s="validation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Validation</button>
+    <button type="button" id="agu-btn" title="AGU 2026 poster figure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="m3 15 5-5 4 4 3-3 6 6"/><circle cx="16" cy="8.5" r="1.5"/></svg>AGU2026</button>
   </div>
 </div>
 <div id="gloss-panel">
@@ -508,7 +523,7 @@ const CC_NAME = {"CAN":"Canada","USA":"United States","KAZ":"Kazakhstan","ARG":"
 function ccName(cc){ return CC_NAME[cc] || cc || "&ndash;"; }
 function popupHTML(p){
   const lin = p.lin||"none";
-  const pill = `<span class="pill" style="background:${COL[lin]}">${lin==="none"?"no estimate":lin}</span>`;
+  const pill = `<span class="pill ${lin}" style="background:${COL[lin]}">${lin==="none"?"no estimate":lin}</span>`;
   return `<div class="pp">${sysTitle(p.sys_tr, p.sys_name)}
    <table>
     <tr><td>Individual canal name</td><td>${canalNameCell(p.name_tr, p.name)}</td></tr>
@@ -601,7 +616,7 @@ function othersPopupHTML(p){
     <tr><td>Canal length</td><td>${v(p.len," km")}</td></tr>
     <tr><td>L5 basins</td><td>${basRow(p)}</td></tr>
     <tr><td>Width (Planet)</td><td>${w}</td></tr>
-    ${p.lin ? `<tr><td>Lining (Planet)</td><td><span class="pill" style="background:${COL[p.lin]}">${p.lin}</span> p = ${(+p.pl).toFixed(2)} <span style="color:var(--muted)">provisional</span></td></tr>` : ""}
+    ${p.lin ? `<tr><td>Lining (Planet)</td><td><span class="pill ${p.lin}" style="background:${COL[p.lin]}">${p.lin}</span> p = ${(+p.pl).toFixed(2)} <span style="color:var(--muted)">provisional</span></td></tr>` : ""}
    </table></div>`;
 }
 let hoverId = null;
@@ -681,15 +696,17 @@ async function addBasins(){
   if (!map.getLayer("basins-hl-line")) map.addLayer({id:"basins-hl-line", type:"line", source:"basins", filter:["in",["get","id"],["literal",[]]],
     paint:{"line-color":HL, "line-width":["interpolate",["linear"],["zoom"],2,1.4,8,2.6], "line-dasharray":[3,2]}}, before);
   map.setLayoutProperty("basins-line","visibility", basinsOn ? "visible" : "none");
+  basinVis();
   const f = ["in",["get","id"],["literal",hlIds]];
   map.setFilter("basins-hl-fill", f); map.setFilter("basins-hl-line", f);
   updateBasinLabels();
 }
 // HydroBASINS id printed inside each highlighted basin (label point precomputed with polylabel)
 let basinMarkers = [];
+let basinNamesOn = true;
 function updateBasinLabels(){
   basinMarkers.forEach(m => m.remove()); basinMarkers = [];
-  if (!BASINS || !hlIds.length) return;
+  if (!BASINS || !hlIds.length || !basinNamesOn) return;
   const want = new Set(hlIds);
   for (const f of BASINS.features){
     const q = f.properties; if (!want.has(q.id) || q.lx === undefined) continue;
@@ -1353,7 +1370,7 @@ function openStats(kind){
   document.querySelectorAll("#stats-btns button").forEach(b => b.classList.toggle("on", b.dataset.s===kind));
 }
 function closeStats(){ document.getElementById("cmodal").style.display="none"; hideTip(); document.getElementById("cpop").style.display="none"; document.querySelectorAll("#stats-btns button").forEach(b=>b.classList.remove("on")); }
-document.querySelectorAll("#stats-btns button").forEach(b => b.onclick = () => openStats(b.dataset.s));
+document.querySelectorAll("#stats-btns button[data-s]").forEach(b => b.onclick = () => openStats(b.dataset.s));
 document.getElementById("cclose").onclick = closeStats;
 document.getElementById("cmodal").addEventListener("click", e => { if (e.target.id==="cmodal") closeStats(); });
 // ---------------- data dictionary ----------------
@@ -1373,7 +1390,7 @@ const GLOSS = [
   ["Segment", String.raw`\bSegment\b`, "Canals longer than 75 km are split into equal parts of at most 50 km. Each segment gets its own width and lining, because both can change along a long canal."],
   ["Source (GRAIN / 3DHP)", String.raw`\bGRAIN v1\.[01]\b|\bUSGS 3DHP\b`, "Dataset the canal line comes from: GRAIN v1.0/v1.1 (global IBT canals) or, for the United States, the USGS 3D Hydrography Program (3DHP)."]]],
  ["Basins", [
-  ["L5 basins (HydroBASINS)", String.raw`\bL5 basins?\b|\bHydroBasin L5\b|\bHydroBASINS\b`, "Level-5 river basins from HydroBASINS (Lehner & Grill 2013). The canal's basins are highlighted in yellow with dashed outlines."],
+  ["L5 basins (HydroBASINS)", String.raw`\bL5 basins?\b|\bHydroBasin L5\b|\bHydroBASINS\b`, "Level-5 river basins from HydroBASINS (Lehner & Grill 2013). The canal's basins are highlighted in yellow with dashed outlines (the Hide basins switch in Tools turns them off)."],
   ["Basin name", String.raw`\bSWORD\b|\bsub-basin \d+\/\d+ from mouth\b`, "Each basin is named after its main river in SWORD v17c (the SWOT River Database): the named river with the largest drainage area running at least 5 km through it. If no named river runs through the basin, the nearest named river within 50 km is used. A river shared by several basins gets a qualifier: the largest other river in the basin (\"Danube · Olt\"), or otherwise Lower / Middle / Upper plus the basin's place along the river counted from the mouth: \"Middle Indus (sub-basin 5/12 from mouth)\" is the 5th of the 12 Indus basins in the viewer, counting upstream from the sea (basins the river flows through or runs next to). Different rivers with the same name are numbered separately."]]],
  ["Width", [
   ["Modelled width range", String.raw`\bModelled width range\b`, "80% range for the modelled width: in cross-validation the true width fell inside this range 80% of the time (10th to 90th percentile)."],
@@ -1457,6 +1474,59 @@ function openGlossary(n){
   if (n){ const el = document.getElementById("gloss-" + n); if (el){ el.scrollIntoView({block:"start"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1500); } }
 }
 document.getElementById("gloss-btn").onclick = () => openGlossary();
+document.getElementById("basin-names").onchange = e => { basinNamesOn = !e.target.checked; basinVis(); updateBasinLabels(); };
+function basinVis(){ for (const id of ["basins-hl-fill","basins-hl-line"]) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", basinNamesOn ? "visible" : "none"); }
+
+// ---------------- AGU 2026 figure (zoomable) ----------------
+// data/agu2026_figure.jpg; on the published site it is encrypted like the data files (encrypt_site.py FILES)
+const AGU_FILE = "agu2026_figure.jpg";
+let aguURL = null, IZ = {s:1, x:0, y:0, fit:1};
+async function getBlobURL(name, type){
+  if (!ENC){ const r = await fetch("data/" + name); if (!r.ok) throw new Error(name); return URL.createObjectURL(await r.blob()); }
+  const r = await fetch(new URL("data/" + name + ".enc", location.href)); if (!r.ok) throw new Error(name);
+  return URL.createObjectURL(new Blob([await ctrDecrypt(await r.arrayBuffer(), ENC.files[name].iv, 0)], {type}));
+}
+const imgEl = document.getElementById("imgel"), imgView = document.getElementById("imgview");
+function imgApply(){ imgEl.style.transform = `translate(${IZ.x}px,${IZ.y}px) scale(${IZ.s})`; }
+function imgFit(){
+  const W = imgView.clientWidth, H = imgView.clientHeight, w = imgEl.naturalWidth, h = imgEl.naturalHeight; if (!w) return;
+  IZ.fit = Math.min(W / w, H / h) * 0.98; IZ.s = IZ.fit; IZ.x = (W - w*IZ.s) / 2; IZ.y = (H - h*IZ.s) / 2; imgApply();
+}
+function imgZoom(f, cx, cy){
+  const W = imgView.clientWidth, H = imgView.clientHeight; if (cx === undefined){ cx = W/2; cy = H/2; }
+  const s = Math.min(2, Math.max(IZ.fit * 0.8, IZ.s * f)), k = s / IZ.s;
+  IZ.x = cx - (cx - IZ.x) * k; IZ.y = cy - (cy - IZ.y) * k; IZ.s = s; imgApply();
+}
+async function openAGU(){
+  const box = document.getElementById("imgbox"); box.style.display = "flex";
+  if (!aguURL){
+    try { aguURL = await getBlobURL(AGU_FILE, "image/jpeg"); }
+    catch(e){ document.getElementById("imgmsg").textContent = "The figure could not be loaded."; return; }
+    document.getElementById("imgdl").href = aguURL;
+    imgEl.onload = () => { document.getElementById("imgmsg").style.display = "none"; imgEl.style.display = "block"; imgFit(); };
+    imgEl.src = aguURL;
+  } else imgFit();
+}
+function closeAGU(){ document.getElementById("imgbox").style.display = "none"; }
+document.getElementById("agu-btn").onclick = openAGU;
+document.getElementById("imgclose").onclick = closeAGU;
+document.querySelectorAll("#imgbar button[data-z]").forEach(b => b.onclick = () => {
+  const z = b.dataset.z; if (z==="in") imgZoom(1.5); else if (z==="out") imgZoom(1/1.5); else if (z==="fit") imgFit(); else imgZoom(1/IZ.s); });
+imgView.addEventListener("wheel", e => { e.preventDefault(); const r = imgView.getBoundingClientRect(); imgZoom(Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top); }, {passive:false});
+imgView.addEventListener("dblclick", e => { const r = imgView.getBoundingClientRect(); imgZoom(2, e.clientX - r.left, e.clientY - r.top); });
+{ const pts = new Map(); let last = null, pinch = null;
+  imgView.addEventListener("pointerdown", e => { imgView.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); imgView.classList.add("drag"); last = [e.clientX, e.clientY]; pinch = null; });
+  imgView.addEventListener("pointermove", e => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 2){ const [a, b] = [...pts.values()], d = Math.hypot(a[0]-b[0], a[1]-b[1]), r = imgView.getBoundingClientRect();
+      if (pinch) imgZoom(d / pinch, (a[0]+b[0])/2 - r.left, (a[1]+b[1])/2 - r.top); pinch = d; return; }
+    IZ.x += e.clientX - last[0]; IZ.y += e.clientY - last[1]; last = [e.clientX, e.clientY]; imgApply(); });
+  const up = e => { pts.delete(e.pointerId); if (!pts.size) imgView.classList.remove("drag"); pinch = null; if (pts.size === 1) last = [...pts.values()][0]; };
+  imgView.addEventListener("pointerup", up); imgView.addEventListener("pointercancel", up); }
+document.addEventListener("keydown", e => { if (document.getElementById("imgbox").style.display !== "flex") return;
+  if (e.key === "Escape"){ closeAGU(); e.stopImmediatePropagation(); } else if (e.key === "+" || e.key === "=") imgZoom(1.5);
+  else if (e.key === "-") imgZoom(1/1.5); else if (e.key === "0") imgFit(); else if (e.key === "1") imgZoom(1/IZ.s); }, true);
+addEventListener("resize", () => { if (document.getElementById("imgbox").style.display === "flex") imgFit(); });
 document.addEventListener("click", e => { const s = e.target.closest && e.target.closest("sup.gref"); if (s){ e.preventDefault(); e.stopPropagation(); openGlossary(+s.dataset.g); } }, true);
 let glPending = new Set(), glQueued = false;
 new MutationObserver(ms => {
